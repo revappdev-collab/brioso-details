@@ -55,7 +55,7 @@ export function ScreenContainer({
           "no-scrollbar min-h-0 flex-1",
           scroll ? "overflow-y-auto overflow-x-hidden" : "overflow-hidden",
           padded && "px-4",
-          bottomPad && (tabBar ? "pb-[calc(49px+env(safe-area-inset-bottom)+16px)]" : "pb-[max(16px,env(safe-area-inset-bottom))]"),
+          bottomPad && (tabBar ? "pb-[calc(76px+env(safe-area-inset-bottom)+16px)]" : "pb-[max(16px,env(safe-area-inset-bottom))]"),
         )}
         onScroll={(e) => onScroll?.((e.target as HTMLDivElement).scrollTop)}
       >
@@ -83,12 +83,14 @@ export function BackButton({
       aria-label={label}
       onClick={onClick}
       className={cn(
-        "pressable inline-flex h-11 min-w-11 items-center gap-0.5 pl-1 pr-2 text-[17px]",
+        "pressable relative inline-flex h-11 min-h-11 min-w-[52px] items-center gap-0.5 py-1 pl-1 pr-3 text-[17px]",
         light ? "text-white" : "text-brand",
       )}
     >
-      <ChevronLeft size={28} strokeWidth={2.2} className="-ml-1" />
-      {showLabel && <span className="font-normal -ml-0.5 text-[17px]">{label}</span>}
+      {/* Transparent expanded hit area so the control is easy to click/tap */}
+      <span className="absolute inset-0" aria-hidden />
+      <ChevronLeft size={28} strokeWidth={2.2} className="-ml-1 relative" />
+      {showLabel && <span className="relative -ml-0.5 font-normal text-[17px]">{label}</span>}
     </button>
   );
 }
@@ -226,10 +228,9 @@ export function BottomTabBar({
 }) {
   return (
     <nav
-      className="absolute inset-x-0 bottom-0 z-50 border-t-[0.5px] border-white/10 bg-navy"
-      style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
+      className="absolute inset-x-0 bottom-0 z-50 border-t-[0.5px] border-white/10 bg-navy pt-3 pb-[max(12px,env(safe-area-inset-bottom))]"
     >
-      <div className="flex h-[49px]">
+      <div className="flex h-[52px]">
         {tabs.map((t) => {
           const Icon = t.icon;
           const on = active === t.id;
@@ -238,19 +239,19 @@ export function BottomTabBar({
               key={t.id}
               type="button"
               onClick={() => onChange(t.id)}
-              className="pressable flex flex-1 flex-col items-center justify-center gap-0.5"
+              className="pressable flex flex-1 flex-col items-center justify-center gap-1"
               aria-current={on ? "page" : undefined}
             >
               <Icon
                 size={24}
                 strokeWidth={on ? 0 : 1.8}
                 fill={on ? "currentColor" : "none"}
-                className={on ? "text-primary" : "text-white/55"}
+                className={on ? "text-[#FF4F55]" : "text-white/55"}
               />
               <span
                 className={cn(
-                  "text-[10px] font-medium",
-                  on ? "text-primary" : "text-white/55",
+                  "text-[10px] leading-none tracking-wide",
+                  on ? "font-semibold text-[#FF4F55]" : "font-medium text-white/55",
                 )}
               >
                 {t.label}
@@ -316,21 +317,27 @@ export function ArrowCTA({
       disabled={disabled}
       onClick={onClick}
       className={cn(
-        "pressable inline-flex items-center gap-3 disabled:opacity-40",
+        "pressable relative inline-flex items-center disabled:opacity-40",
         full && "w-full",
         className,
       )}
     >
       <span
         className={cn(
-          "inline-flex h-[50px] items-center justify-center rounded-full bg-primary px-7 text-[17px] font-semibold text-white shadow-[0_8px_20px_rgba(235,33,39,0.28)]",
-          full && "min-w-0 flex-1",
+          "inline-flex h-[50px] items-center justify-center rounded-full bg-primary pr-14 pl-7 text-[17px] font-semibold text-white shadow-[0_8px_20px_rgba(235,33,39,0.28)]",
+          full && "w-full",
         )}
       >
         {children}
       </span>
-      <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-navy text-white shadow-[0_4px_12px_rgba(40,37,96,0.35)]">
-        <ArrowUpRight size={20} strokeWidth={2.4} />
+      {/* Transparent expanded hit target (56px) around the 44px arrow circle */}
+      <span
+        aria-hidden
+        className="absolute right-0 top-1/2 flex h-14 w-14 -translate-y-1/2 items-center justify-center"
+      >
+        <span className="pointer-events-none inline-flex h-11 w-11 items-center justify-center rounded-full bg-navy text-white shadow-[0_4px_12px_rgba(40,37,96,0.35)]">
+          <ArrowUpRight size={20} strokeWidth={2.4} />
+        </span>
       </span>
     </button>
   );
@@ -904,7 +911,7 @@ export function ToastHost({
     <div
       className={cn(
         "pointer-events-none absolute inset-x-3 z-[100] flex flex-col gap-2",
-        aboveTab ? "bottom-[calc(49px+env(safe-area-inset-bottom)+12px)]" : "bottom-[max(16px,env(safe-area-inset-bottom))]",
+        aboveTab ? "bottom-[calc(76px+env(safe-area-inset-bottom)+12px)]" : "bottom-[max(16px,env(safe-area-inset-bottom))]",
       )}
     >
       {toasts.map((t) => (

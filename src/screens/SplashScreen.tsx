@@ -20,7 +20,7 @@ export function SplashScreen({ onDone }: { onDone: () => void }) {
         <img
           src={images.logoWhite}
           alt="Brioso Detail LLC"
-          className="anim-splash-logo h-auto w-[220px] max-w-[70%]"
+          className="anim-splash-logo h-auto w-[300px] max-w-[86%]"
         />
         <div className="anim-splash-line mt-5 h-px w-24 origin-center bg-white/80" />
         <p className="anim-splash-tag mt-4 text-center text-[15px] font-medium tracking-wide text-white/90">

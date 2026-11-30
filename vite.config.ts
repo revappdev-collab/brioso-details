@@ -1,22 +1,22 @@
+import { defineConfig } from "vite";
+import { tanstackStart } from "@tanstack/react-start/plugin/vite";
+import { nitro } from "nitro/vite";
+import viteReact from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
 import fs from "node:fs";
 import path from "node:path";
 import type { Plugin } from "vite";
-import { defineConfig as defineLovableConfig } from "@lovable.dev/vite-tanstack-config";
 
-/** Public URL path (trailing slash). Must match Nginx `location` and preview.html. */
-const PRODUCTION_BASE = "/brioso-details/";
-
-/** Serve /preview.html (and base+/preview.html) from public/preview.html to avoid 404. */
+/** Serve /preview.html from public during local dev/preview. */
 function previewHtmlPlugin(): Plugin {
   const file = path.resolve(__dirname, "public/preview.html");
-  const serve = (reqUrl: string | undefined, res: import("http").ServerResponse, next: () => void) => {
+  const serve = (
+    reqUrl: string | undefined,
+    res: import("http").ServerResponse,
+    next: () => void,
+  ) => {
     const url = reqUrl?.split("?")[0] ?? "";
-    const isPreview =
-      url === "/preview.html" ||
-      url === `${PRODUCTION_BASE}preview.html` ||
-      url === "/preview" ||
-      url === `${PRODUCTION_BASE}preview`;
-    if (!isPreview) {
+    if (url !== "/preview.html" && url !== "/preview") {
       next();
       return;
     }
@@ -40,16 +40,23 @@ function previewHtmlPlugin(): Plugin {
   };
 }
 
-export default defineLovableConfig({
-  cloudflare: false,
-  vite: {
-    base: PRODUCTION_BASE,
-    plugins: [previewHtmlPlugin()],
-    server: {
-      allowedHosts: ["demo.sourapps.com", "localhost", "127.0.0.1"],
-    },
-    preview: {
-      allowedHosts: ["demo.sourapps.com", "localhost", "127.0.0.1"],
+export default defineConfig({
+  base: "/",
+  resolve: {
+    tsconfigPaths: true,
+  },
+  server: {
+    host: true,
+    allowedHosts: true,
+    watch: {
+      ignored: ["**/.output/**", "**/.nitro/**", "**/.vercel/**"],
     },
   },
+  plugins: [
+    previewHtmlPlugin(),
+    tailwindcss(),
+    tanstackStart(),
+    nitro(),
+    viteReact(),
+  ],
 });

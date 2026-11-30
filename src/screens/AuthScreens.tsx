@@ -85,7 +85,7 @@ function AuthHero({
   return (
     <div className="flex flex-1 flex-col items-center justify-end px-6 pb-8 pt-4 text-center">
       {logo && (
-        <img src={images.logoWhite} alt="Brioso Detail LLC" className="mb-5 h-auto w-[140px]" />
+        <img src={images.logoWhite} alt="Brioso Detail LLC" className="mb-5 h-auto w-[220px]" />
       )}
       <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-white/45">{eyebrow}</p>
       <h1 className="mt-2 text-[32px] font-semibold leading-tight tracking-tight text-white">{title}</h1>
@@ -395,7 +395,7 @@ export function OtpScreen() {
                 maxLength={1}
                 value={d}
                 onChange={(e) => onDigit(i, e.target.value)}
-                className="h-14 w-11 rounded-xl border border-white/12 bg-white/8 text-center text-[22px] font-semibold text-white outline-none focus:shadow-[0_0_0_2px_#EB2127]"
+                className="h-14 w-11 rounded-xl border-2 border-white/12 bg-white/8 text-center text-[22px] font-semibold text-white outline-none transition-[border-color,box-shadow] focus:border-primary focus:shadow-[inset_0_0_0_1px_#EB2127]"
               />
             ))}
           </div>

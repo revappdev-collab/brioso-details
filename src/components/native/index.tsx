@@ -396,11 +396,11 @@ export function Input({
         <input
           {...props}
           className={cn(
-            "h-[50px] w-full rounded-xl px-4 text-[16px] outline-none transition-[box-shadow]",
+            "h-[50px] w-full rounded-xl border-2 px-4 text-[16px] outline-none transition-[border-color,box-shadow]",
             dark
-              ? "border border-white/10 bg-white/8 text-white placeholder:text-white/35 focus:shadow-[0_0_0_2px_#EB2127] focus:border-primary/60"
-              : "bg-soft text-foreground placeholder:text-muted-foreground/70 focus:shadow-[0_0_0_2px_#282560]",
-            error && "shadow-[0_0_0_2px_#EB2127]",
+              ? "border-white/10 bg-white/8 text-white placeholder:text-white/35 focus:border-primary focus:shadow-[inset_0_0_0_1px_#EB2127]"
+              : "border-transparent bg-soft text-foreground placeholder:text-muted-foreground/70 focus:border-navy focus:shadow-[inset_0_0_0_1px_#282560]",
+            error && "border-primary shadow-[inset_0_0_0_1px_#EB2127]",
             (onClear || props.type === "password") && "pr-11",
             className,
           )}
@@ -440,8 +440,8 @@ export function TextArea({
       <textarea
         {...props}
         className={cn(
-          "min-h-[120px] w-full resize-none rounded-xl bg-soft px-4 py-3 text-[16px] text-foreground outline-none focus:shadow-[0_0_0_2px_#282560]",
-          error && "shadow-[0_0_0_2px_#EB2127]",
+          "min-h-[120px] w-full resize-none rounded-xl border-2 border-transparent bg-soft px-4 py-3 text-[16px] text-foreground outline-none transition-[border-color,box-shadow] focus:border-navy focus:shadow-[inset_0_0_0_1px_#282560]",
+          error && "border-primary shadow-[inset_0_0_0_1px_#EB2127]",
           className,
         )}
       />
@@ -466,7 +466,7 @@ export function SearchBar({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="h-11 w-full rounded-xl bg-soft pl-10 pr-10 text-[16px] outline-none focus:shadow-[0_0_0_2px_#282560]"
+        className="h-11 w-full rounded-xl border-2 border-transparent bg-soft pl-10 pr-10 text-[16px] outline-none transition-[border-color,box-shadow] focus:border-navy focus:shadow-[inset_0_0_0_1px_#282560]"
       />
       {value && (
         <button

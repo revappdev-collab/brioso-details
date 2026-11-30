@@ -1,0 +1,287 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&display=swap");
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@theme inline {
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 14px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+  --radius-full: 999px;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-navy: var(--navy);
+  --color-brand: var(--brand);
+  --color-soft: var(--soft);
+  --color-hairline: var(--hairline);
+  --color-border: var(--hairline);
+  --color-input: var(--soft);
+  --color-ring: var(--ring);
+
+  --font-sans: "Inter Tight", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter Tight", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  /* Brand */
+  --brand: #282560;
+  --primary: #eb2127;
+  --primary-foreground: #ffffff;
+  --accent: #eb2127;
+  --accent-foreground: #ffffff;
+  --navy: #282560;
+  --soft: #eaeef7;
+  --background: #ffffff;
+  --foreground: #0b0b0f;
+  --card: #ffffff;
+  --card-foreground: #0b0b0f;
+  --popover: #ffffff;
+  --popover-foreground: #0b0b0f;
+  --secondary: #eaeef7;
+  --secondary-foreground: #282560;
+  --muted: #eaeef7;
+  --muted-foreground: #5b6475;
+  --destructive: #eb2127;
+  --destructive-foreground: #ffffff;
+  --success: #1f9d55;
+  --warning: #c98a00;
+  --hairline: #d9dee8;
+  --status-bar: 47px;
+  --nav-h: 44px;
+  --tab-h: 49px;
+  --ring: #282560;
+}
+
+@layer base {
+  * {
+    border-color: var(--hairline);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html,
+  body {
+    background: #0b0b0c;
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior: none;
+    user-select: none;
+    touch-action: manipulation;
+    height: 100%;
+    margin: 0;
+  }
+
+  #root,
+  body > div {
+    height: 100%;
+  }
+
+  input,
+  textarea,
+  [contenteditable="true"] {
+    user-select: text;
+    -webkit-user-select: text;
+  }
+
+  button,
+  a {
+    -webkit-touch-callout: none;
+  }
+
+  img {
+    -webkit-user-drag: none;
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility pressable {
+  transition: opacity 120ms ease;
+  &:active {
+    opacity: 0.6;
+  }
+}
+
+/* Phone preview already paints the status bar; only pad when the OS reports an inset. */
+@utility safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+@utility safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@keyframes splash-logo-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes splash-line {
+  from {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes splash-tag {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-out-right {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-dim {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes check-pop {
+  0% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.anim-splash-logo {
+  animation: splash-logo-in 0.7s ease-out forwards;
+}
+.anim-splash-line {
+  animation: splash-line 0.55s 0.65s ease-out forwards;
+  transform: scaleX(0);
+}
+.anim-splash-tag {
+  animation: splash-tag 0.5s 1.15s ease-out forwards;
+  opacity: 0;
+}
+.anim-slide-in {
+  animation: slide-in-right 300ms ease-out;
+}
+.anim-sheet-up {
+  animation: sheet-up 320ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+.anim-fade-dim {
+  animation: fade-dim 200ms ease-out;
+}
+.anim-check {
+  animation: check-pop 480ms cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+.anim-toast {
+  animation: toast-in 220ms ease-out;
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #eaeef7 25%, #f5f7fb 50%, #eaeef7 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite linear;
+  border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
